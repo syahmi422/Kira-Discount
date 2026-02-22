@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sistem Kiraan Diskaun</title>
+</head>
+<body>
+<main>
+    <h2>Kiraan Diskaun Produk</h2>
+
+    <label for="price">Harga (RM): </label>
+    <input type="number" name="price" id="price"><br><br>
+
+    <label for="discount">Diskaun (%): </label>
+    <input type="number" name="discount" id="discount"><br><br>
+
+    <button id="count" onclick="kiraTotal()">Kira</button>
+
+    <h3 id="result"></h3>
+</main>
+
+<script>
+
+function calculateTotal(price, discount) {
+    return discount > 0 
+        ? price - (price * discount / 100) 
+        : price;
+}
+
+function kiraTotal() {
+    const price = parseFloat(document.getElementById("price").value);
+    const discount = parseFloat(document.getElementById("discount").value);
+
+    const total = calculateTotal(price, discount);
+
+    document.getElementById("result").innerText = 
+        "Jumlah selepas diskaun: RM " + total.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
